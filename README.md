@@ -2,7 +2,7 @@
 
 A free, mobile-friendly practice platform for **CompTIA Security+ (SY0-701)** and **A+ Core 1 / Core 2 (220-1201 / 220-1202)**.
 
-**Live site:** https://YOUR-USERNAME.github.io/cert-study-lab/
+**Live site:** https://ddjefferson.github.io/cert-study-lab/
 
 ## What's inside
 - **Practice:** fresh, randomized questions every set in four modes: Walkthrough, Tutors for Dummies, Tutor and timed Exam practice (90 questions, 90 minutes).

@@ -539,9 +539,8 @@ mark.clue.g.now,.fact.g.now{box-shadow:0 0 0 3px var(--navy);border-radius:4px}
 .fact.g{background:transparent;color:inherit;transition:background .35s}.fact.g small{display:none}
 .fact.g.on{background:var(--fact);color:var(--fact-ink)}.fact.g.on small{display:inline}
 .gd-ch{transition:opacity .3s,background .3s,border-color .3s}
-.gd-ch.elim{opacity:.62;background:var(--surface-2)}.gd-ch.elim>span:last-child{text-decoration:line-through;text-decoration-color:var(--bad)}
+.gd-ch.gone{background:var(--surface-2)}.gd-ch.gone .t{text-decoration:line-through;text-decoration-color:var(--bad);color:var(--ink-3)}.gd-ch.gone .L{opacity:.5}
 .gd-ch .why{display:block;text-decoration:none;font-size:13px;color:var(--bad);margin-top:3px}
-.gd-ch.elim>span:last-child .why{text-decoration:none;display:block}
 .gd-ch.right{border-color:var(--ok)!important;background:var(--ok-tint)!important}.gd-ch.right .L{background:var(--ok)!important;color:#fff!important}
 .gd-ch.now{box-shadow:0 0 0 3px var(--navy)}
 .coach{display:grid;grid-template-columns:14px 1fr;gap:10px;align-items:start;margin-top:14px;padding:10px 12px;border-radius:10px;background:var(--navy-tint);border:1px solid var(--line)}
@@ -3939,7 +3938,7 @@ function gdTimeline(q){
   T.push({t:'read',d:2600,note:`Read the whole question once. It is asking: ${q.target||CT.stripMarks(q.ask)}`});
   sp.clues.concat(ap.clues).forEach(c=>T.push({t:'clue',L:c.L,d:3000,note:`Clue ${c.L}: "${c.text}". ${c.means}`}));
   sp.facts.concat(ap.facts).forEach((f,k)=>T.push({t:'fact',k,d:2200,note:`Key fact: ${f.text} is the ${f.type}.`}));
-  if(s.type==='mc'){ s.choices.forEach((c,ci)=>{ if(!c.ok) T.push({t:'elim',ci,d:2800,note:`Eliminate ${'ABCDEF'[ci]} (${c.text}): ${c.mis}`}); }); const ci=s.choices.findIndex(c=>c.ok); T.push({t:'select',ci,d:2200,note:`Select ${'ABCDEF'[ci]}: ${s.choices[ci].text}. It is the only option that fits every clue.`}); }
+  if(s.type==='mc'){ s.choices.forEach((c,ci)=>{ if(!c.ok) T.push({t:'elim',ci,d:2800,note:`Eliminate ${'ABCDEF'[ci]} (${c.text.replace(/\.$/,'')}): ${c.mis}`}); }); const ci=s.choices.findIndex(c=>c.ok); T.push({t:'select',ci,d:2200,note:`Select ${'ABCDEF'[ci]}: ${s.choices[ci].text.replace(/\.$/,'')}. It is the only option that fits every clue.`}); }
   else { q.steps.slice(0,-1).forEach((st,k)=>T.push({t:'pre',k,d:3200,note:`${st.label}: ${st.think||st.prompt} → ${solText(st)}`})); T.push({t:'solve',d:3500,note:`Here is the completed ${q.pbq==='cli'?'command and answer':'task'}. ${s.how||''}`}); }
   T.push({t:'explain',d:9000,note:'Read the explanation, then move on. On the real exam you would not see this, so this is where the learning happens.'});
   return T;
@@ -3980,7 +3979,7 @@ function renderGuided(){
    <div class="gd-prog"><i style="width:${((GD.i+(GD.step+1)/T.length)/GD.qs.length*100).toFixed(1)}%"></i></div>
    <div class="panel gd-card"><div class="qhead"><span class="tag dom" style="--dc:${dc(q.d)}">${q.d}.0 ${E(dn)}</span><span class="tag">${E(q.topic)}</span>${q.mix==='pbq'?'<span class="tag pbq">PBQ</span>':''}${q.l?`<span class="tag">Lesson: ${E(q.l)}</span>`:''}</div>
     <div class="gd-q">${gdMarks(sp,on,fOn,a,0)}</div><p class="ask">${gdMarks(ap,on,fOn,a,sp.facts.length)}</p>
-    ${s.type==='mc'?`<div class="choices">${s.choices.map((c,ci)=>`<div class="choice gd-ch ${elim.has(ci)?'elim':''} ${picked&&c.ok?'right sel':''} ${(a.t==='elim'||a.t==='select')&&a.ci===ci?'now':''}"><span class="L">${'ABCDEF'[ci]}</span><span>${E(c.text)}${elim.has(ci)?`<small class="why">${E(c.mis)}</small>`:''}</span></div>`).join('')}</div>`:`<div id="gdw"></div>${done.filter(x=>x.t==='pre').map(x=>`<div class="fb info"><b class="k">${E(q.steps[x.k].label)}</b>${E(q.steps[x.k].prompt)} → <b>${E(solText(q.steps[x.k]))}</b></div>`).join('')}`}
+    ${s.type==='mc'?`<div class="choices">${s.choices.map((c,ci)=>`<div class="choice gd-ch ${elim.has(ci)?'gone':''} ${picked&&c.ok?'right sel':''} ${(a.t==='elim'||a.t==='select')&&a.ci===ci?'now':''}"><span class="L">${'ABCDEF'[ci]}</span><span><span class="t">${E(c.text)}</span>${elim.has(ci)?`<small class="why">✗ ${E(c.mis)}</small>`:''}</span></div>`).join('')}</div>`:`<div id="gdw"></div>${done.filter(x=>x.t==='pre').map(x=>`<div class="fb info"><b class="k">${E(q.steps[x.k].label)}</b>${E(q.steps[x.k].prompt)} → <b>${E(solText(q.steps[x.k]))}</b></div>`).join('')}`}
     <div class="coach" aria-live="polite"><span class="coach-dot"></span><div><b>${({read:'Read',clue:'Highlight the clue',fact:'Tag the key fact',elim:'Eliminate',select:'Select the answer',pre:'Work the steps',solve:'Complete the PBQ',explain:'Explanation'})[a.t]}</b><p>${E(a.note)}</p></div></div>
     ${explained?`<div class="gd-x">${explainHTML(q,null,{ok:undefined})}</div>`:''}
    </div>

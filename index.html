@@ -405,7 +405,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .brand b{font-size:16px}
   .tool span{display:none}
   .tool{padding:8px;min-width:40px;justify-content:center}
-  .bnav{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;left:0;right:0;bottom:0;z-index:58;background:var(--surface);border-top:1px solid var(--line);padding:4px max(4px,env(safe-area-inset-right,0px)) calc(4px + env(safe-area-inset-bottom,0px)) max(4px,env(safe-area-inset-left,0px));box-shadow:0 -2px 12px rgba(16,24,40,.08)}
+  .bnav{display:grid;grid-template-columns:repeat(7,1fr);position:fixed;left:0;right:0;bottom:0;z-index:58;background:var(--surface);border-top:1px solid var(--line);padding:4px max(4px,env(safe-area-inset-right,0px)) calc(4px + env(safe-area-inset-bottom,0px)) max(4px,env(safe-area-inset-left,0px));box-shadow:0 -2px 12px rgba(16,24,40,.08)}
   .bnav button{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0 4px;font-size:10.5px;font-weight:500;color:var(--ink-3);border-radius:10px;min-height:52px;min-width:0}
   .bnav button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
   .bnav button[aria-current="page"]{color:var(--navy);background:var(--navy-tint);font-weight:700}
@@ -509,19 +509,74 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 }
 @media (display-mode: standalone){ .foot #installhint{display:none} }
 
+/* ===== v4: detailed explanations ===== */
+.xp{border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:10px;background:var(--surface);padding:12px 14px;margin-top:12px;display:flex;flex-direction:column;gap:10px;max-width:80ch}
+.xp.ok{border-left-color:var(--ok)}.xp.no{border-left-color:var(--bad)}
+.xp-h{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+.xp-h>b{font-size:16px}.xp.ok .xp-h>b{color:var(--ok)}.xp.no .xp-h>b{color:var(--bad)}
+.xp section{margin:0}.xp h6{margin:0 0 4px;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.xp p{margin:0 0 4px;line-height:1.5}
+.xp-fact{color:var(--ink-2)}
+.xp ul{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.xp-clues li{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:start}
+.xp-clues .L,.xp-clues .F{font-family:var(--mono);font-size:10.5px;font-weight:700;padding:2px 6px;border-radius:5px;background:var(--clue);color:var(--clue-ink)}
+.xp-clues .F{background:var(--navy-tint);color:var(--navy)}
+.xp-elim li{padding:6px 8px;border-radius:7px;background:var(--surface-2)}
+.xp-elim s{color:var(--ink-3);font-weight:600;margin-right:4px}
+.xp-mine{background:var(--bad-tint);border-radius:8px;padding:8px 10px}
+.xp-mine ul{list-style:disc;padding-left:18px}
+.xp-rem{background:var(--surface-2);border-radius:8px;padding:8px 10px}
+/* ===== v4: guided exam ===== */
+.gd{display:flex;flex-direction:column;gap:10px}
+.gd-bar{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;background:var(--navy);color:var(--on-navy);border-radius:10px;padding:10px 14px;font-size:14px}
+.gd-prog{height:5px;border-radius:3px;background:var(--line);overflow:hidden}.gd-prog i{display:block;height:100%;background:var(--navy);transition:width .4s}
+.gd-card{padding:16px}
+.gd-q{font-size:16px;line-height:1.6;white-space:pre-line;margin:8px 0}
+mark.clue.g{background:transparent;color:inherit;transition:background .35s,box-shadow .35s}
+mark.clue.g sup{opacity:0}
+mark.clue.g.on{background:var(--clue);color:var(--clue-ink)}mark.clue.g.on sup{opacity:1}
+mark.clue.g.now,.fact.g.now{box-shadow:0 0 0 3px var(--navy);border-radius:4px}
+.fact.g{background:transparent;color:inherit;transition:background .35s}.fact.g small{display:none}
+.fact.g.on{background:var(--fact);color:var(--fact-ink)}.fact.g.on small{display:inline}
+.gd-ch{transition:opacity .3s,background .3s,border-color .3s}
+.gd-ch.elim{opacity:.62;background:var(--surface-2)}.gd-ch.elim>span:last-child{text-decoration:line-through;text-decoration-color:var(--bad)}
+.gd-ch .why{display:block;text-decoration:none;font-size:13px;color:var(--bad);margin-top:3px}
+.gd-ch.elim>span:last-child .why{text-decoration:none;display:block}
+.gd-ch.right{border-color:var(--ok)!important;background:var(--ok-tint)!important}.gd-ch.right .L{background:var(--ok)!important;color:#fff!important}
+.gd-ch.now{box-shadow:0 0 0 3px var(--navy)}
+.coach{display:grid;grid-template-columns:14px 1fr;gap:10px;align-items:start;margin-top:14px;padding:10px 12px;border-radius:10px;background:var(--navy-tint);border:1px solid var(--line)}
+.coach b{color:var(--navy)}.coach p{margin:2px 0 0;line-height:1.5}
+.coach-dot{width:12px;height:12px;border-radius:50%;background:var(--navy);margin-top:4px;animation:gdpulse 1.4s infinite}
+@keyframes gdpulse{0%,100%{opacity:1}50%{opacity:.3}}
+@media (prefers-reduced-motion:reduce){.coach-dot{animation:none}}
+.gd-ctl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+.gd-ctl .btn{min-height:44px;min-width:44px}
+/* ===== v4: flashcards ===== */
+.card .fx{font-size:14px;color:var(--ink-2);max-width:46ch;line-height:1.45}
+.card .term{font-family:var(--sans,inherit);font-size:clamp(24px,5vw,38px)}
+.card .mono-s{font-size:clamp(22px,5vw,36px)}
+.boxes{display:flex;gap:6px;align-items:flex-end;height:80px;margin:12px 0 4px}
+.boxes div{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;justify-content:flex-end;height:100%}
+.boxes i{display:block;width:100%;background:var(--navy);border-radius:3px 3px 0 0;opacity:.8}
+.boxes span{font-size:11px;color:var(--ink-3);font-family:var(--mono)}
+@media (max-width:760px){.gd-bar{font-size:12.5px}.gd-q{font-size:15px}.fc-act .btn{flex:1}}
+.gd-ctl{position:sticky;bottom:0;z-index:6;background:var(--bg,var(--surface-2));padding:8px 0;border-top:1px solid var(--line)}
+@media (max-width:760px){.gd-ctl{bottom:calc(64px + env(safe-area-inset-bottom,0px));gap:6px}.gd-ctl .seg button{padding:6px 8px}.gd-ctl .btn{min-width:42px;padding:6px 10px}}
+
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <div class="brand"><b>Cert Study Lab</b><span>Security+ SY0-701 · A+ 220-1201 / 220-1202</span></div>
-  <nav class="tabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-tab="practice">Practice</button><button type="button" role="tab" data-tab="pretest">Pretest</button><button type="button" role="tab" data-tab="pbq">PBQ lab</button><button type="button" role="tab" data-tab="lessons">Lessons</button><button type="button" role="tab" data-tab="flash">Flashcards</button><button type="button" role="tab" data-tab="plan">Study plan</button></nav>
+  <nav class="tabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-tab="practice">Practice</button><button type="button" role="tab" data-tab="guided">Guided exam</button><button type="button" role="tab" data-tab="pretest">Pretest</button><button type="button" role="tab" data-tab="pbq">PBQ lab</button><button type="button" role="tab" data-tab="lessons">Lessons</button><button type="button" role="tab" data-tab="flash">Flashcards</button><button type="button" role="tab" data-tab="plan">Study plan</button></nav>
   <div class="tools"><button type="button" class="btn small tool" id="open-ports" aria-label="Ports and protocols"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h16v6H4zm2 2v2h2V6zm4 0v2h2V6zM4 14h16v6H4zm2 2v2h2v-2zm4 0v2h2v-2z"/></svg><span>Ports</span></button><button type="button" class="btn small tool" id="open-calc" aria-label="Subnet calculator"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm1 3v4h10V5zm0 7v2h2v-2zm4 0v2h2v-2zm4 0v6h2v-6zm-8 4v2h2v-2zm4 0v2h2v-2z"/></svg><span>Subnet calc</span></button></div>
 </div></header>
-<nav class="bnav" aria-label="Sections"><button type="button" data-tab="practice"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v2H4zm0 6h16v2H4zm0 6h10v2H4z"/></svg><span>Practice</span></button><button type="button" data-tab="pretest"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 3h6v2h4v16H5V5h4zm0 4H7v12h10V7h-2v2H9zm1 5 1.5 1.5L15 10l1 1-4.5 4.5L9 13z"/></svg><span>Pretest</span></button><button type="button" data-tab="pbq"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 4h8v7H3zm10 0h8v4h-8zm0 6h8v10h-8zM3 13h8v7H3z"/></svg><span>PBQs</span></button><button type="button" data-tab="lessons"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zm16 0h-4a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h4z"/></svg><span>Lessons</span></button><button type="button" data-tab="flash"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm2 5v2h8V8zm0 4v2h5v-2z"/></svg><span>Cards</span></button><button type="button" data-tab="plan"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 2h2v2h6V2h2v2h3v18H4V4h3zm-1 8v10h12V10zm2 2h3v3H8z"/></svg><span>Plan</span></button></nav>
+<nav class="bnav" aria-label="Sections"><button type="button" data-tab="practice"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v2H4zm0 6h16v2H4zm0 6h10v2H4z"/></svg><span>Practice</span></button><button type="button" data-tab="guided"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm-2 6v8l6-4z"/></svg><span>Guided</span></button><button type="button" data-tab="pretest"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 3h6v2h4v16H5V5h4zm0 4H7v12h10V7h-2v2H9zm1 5 1.5 1.5L15 10l1 1-4.5 4.5L9 13z"/></svg><span>Pretest</span></button><button type="button" data-tab="pbq"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 4h8v7H3zm10 0h8v4h-8zm0 6h8v10h-8zM3 13h8v7H3z"/></svg><span>PBQs</span></button><button type="button" data-tab="lessons"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zm16 0h-4a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h4z"/></svg><span>Lessons</span></button><button type="button" data-tab="flash"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm2 5v2h8V8zm0 4v2h5v-2z"/></svg><span>Cards</span></button><button type="button" data-tab="plan"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 2h2v2h6V2h2v2h3v18H4V4h3zm-1 8v10h12V10zm2 2h3v3H8z"/></svg><span>Plan</span></button></nav>
 <div id="practice"><div class="setup" id="setup"></div><div id="bench" class="wrap bench"></div></div>
 <div id="pretest" hidden><div class="wrap page"></div></div>
 <div id="pbq" hidden><div class="wrap page"></div></div>
 <div id="lessons" hidden><div class="wrap page"></div></div>
+<div id="guided" hidden><div class="wrap page"></div></div>
 <div id="flash" hidden><div class="wrap page"></div></div>
 <div id="plan" hidden><div class="wrap page"></div></div>
 <button type="button" class="fab" id="fab" hidden><span class="dot"></span><span>Terminal</span></button>
@@ -3412,7 +3467,7 @@ const DEF={exam:'sec',mode:'tutor',len:10,mix:['scen','fact','pbq'],feedback:'ea
 let S=Object.assign({},DEF,store.get('settings',{})); S.domains=Object.assign({},DEF.domains,S.domains||{});
 const saveS=()=>store.set('settings',S);
 let HIST=store.get('history',[]); let MAST=store.get('mastery',{});
-let RUN=null; let TAB=store.get('tab','practice'); if(!['practice','pretest','pbq','lessons','flash','plan'].includes(TAB)) TAB='practice';
+let RUN=null; let TAB=store.get('tab','practice'); if(!['practice','guided','pretest','pbq','lessons','flash','plan'].includes(TAB)) TAB='practice';
 
 // ---------------- terminal state ----------------
 const freeEnv={win:CT.defaultEnv('win'),linux:CT.defaultEnv('linux')}; freeEnv.win.admin=true;
@@ -3448,9 +3503,9 @@ function recordMastery(q, ok){
 // ======================= TOP-LEVEL RENDER =======================
 function render(){
   $$('[data-tab]').forEach(b=>{ b.setAttribute('aria-selected',b.dataset.tab===TAB); if(b.closest('.bnav')) b.setAttribute('aria-current',b.dataset.tab===TAB?'page':'false'); });
-  ['practice','pretest','pbq','lessons','flash','plan'].forEach(t=>$('#'+t).hidden=TAB!==t); if(TAB!=='practice') $('#fab').hidden=true; else updateFab();
+  ['practice','guided','pretest','pbq','lessons','flash','plan'].forEach(t=>$('#'+t).hidden=TAB!==t); if(TAB!=='guided'&&typeof gdStop==='function') gdStop(); if(TAB!=='practice') $('#fab').hidden=true; else updateFab();
   if(TAB==='practice'){ renderSetup(); renderBench(); }
-  if(TAB==='flash') renderFlash(); if(TAB==='plan') renderPlan(); if(TAB==='pretest') renderPretestHome(); if(TAB==='pbq') renderPbqLab(); if(TAB==='lessons') renderLessons();
+  if(TAB==='flash') renderFlash(); if(TAB==='plan') renderPlan(); if(TAB==='pretest') renderPretestHome(); if(TAB==='pbq') renderPbqLab(); if(TAB==='lessons') renderLessons(); if(TAB==='guided') renderGuided();
 }
 function seg(name, opts, val, multi){
   return `<div class="seg" role="group" data-seg="${name}">${opts.map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${multi?val.includes(v):String(val)===String(v)}">${E(l)}</button>`).join('')}</div>`;
@@ -3552,7 +3607,7 @@ function renderExam(pane,q,i){
   const st=RUN.st[i], k=mainIdx(q), s=q.steps[k]; const graded = (RUN.feedback==='each' && st.submitted) || !!st.graded; if(st.graded&&!st.fbRes) st.fbRes=CT.grade(s,st.resp);
   pane.innerHTML=qHead(q,i)+stemHTML(q,false)+cliNote(q)+`<div id="w"></div><div class="actions">${RUN.feedback==='each'?`<button type="button" class="btn primary" id="submit" ${graded?'disabled':''}>Submit answer</button>`:`<span class="hint">Answers are saved as you go. Scoring happens when you finish.</span>`}</div><div id="fb"></div>`+navRow(i);
   mountWidget($('#w'),q,s,{get:()=>st.resp,set:v=>{ st.resp=v; if(RUN.feedback==='end'){ st.status= hasResp(s,v)?'a':'u'; paintRail(); } },locked:graded,showResult:graded?CT.grade(s,st.resp):null,solution:graded});
-  if(graded) $('#fb').innerHTML=fbHTML(q,s,st.fbRes,true);
+  if(graded) $('#fb').innerHTML=explainHTML(q,st.resp,{ok:st.fbRes.ok,r:st.fbRes});
   const sb=$('#submit'); if(sb) sb.onclick=()=>{ if(!hasResp(s,st.resp)) return toast('Answer first, then submit.'); const r=CT.grade(s,st.resp); st.fbRes=r; st.submitted=true; st.status=r.ok?'c':'w'; recordMastery(q,r.ok); renderQ(); };
 }
 function hasResp(s,v){ if(s.type==='mc'||s.type==='log') return v!=null; if(s.type==='input') return v!=null&&String(v).trim()!==''; if(s.type==='match') return v&&v.some(r=>r.some(x=>x)); if(s.type==='order') return true; if(s.type==='fw') return v&&v.length>0; if(s.type==='cfg') return v&&Object.keys(v).length>0; return !!v; }
@@ -3583,18 +3638,19 @@ function bindStep(q,s,k,st,mode){
   $$(`#step${k} [data-act]`).forEach(b=>b.onclick=()=>{
     const act=b.dataset.act;
     if(act==='how'){ ss.fb=`<div class="fb info"><b class="k">How to</b>${E(s.how||'')}${s.think?`<div style="margin-top:4px;color:var(--ink-2)">${E(s.think)}</div>`:''}</div>`; reRender(); return; }
+    if(act==='explain'){ st.usedShow=true; if(st.firstTry===null) st.firstTry=false; ss.fb=explainHTML(q,ss.resp,{ok:false,r:CT.grade(s,ss.resp)})+'<div class="hint" style="margin-top:6px">Now select the correct answer to finish this question. It will count as missed.</div>'; reRender(); return; }
     if(act==='show'){ ss.shown=true; st.usedShow=true; ss.fb=`<div class="fb warn"><b class="k">Here's the answer</b><div class="sol">${E(solText(s))}</div><div style="margin-top:6px">${E(s.why||'')}</div>${mode==='dummy'?'<div style="margin-top:6px"><b>Now enter it yourself to continue.</b></div>':''}</div>`; if(mode==='tutor'&&k===mainIdx(q)&&st.firstTry===null) st.firstTry=false; reRender(); return; }
     if(act==='check'){
       if(!hasResp(s,ss.resp)) return toast('Answer this step first.');
       const r=CT.grade(s,ss.resp);
       if(k===mainIdx(q)&&st.firstTry===null) st.firstTry=r.ok&&!st.usedShow;
       if(r.ok){ completeStep(q,k,st,mode); }
-      else { ss.miss++; ss.fb=`<div class="fb no"><b class="k">Not yet${ss.miss>1?` · miss ${ss.miss}`:''}</b>${E(r.diag||'Try again.')}${mode==='dummy'&&ss.miss>=2?'<div style="margin-top:4px">Stuck? Use <b>Show me this one</b>.</div>':''}</div>`; reRender(); }
+      else { ss.miss++; if(k===mainIdx(q)&&st.firstWrong==null) st.firstWrong=ss.resp; const pk=s.type==='mc'?s.choices[ss.resp]:null, pt=pk?termFor(pk.text,q.exam):null; ss.fb=`<div class="fb no"><b class="k">Not yet${ss.miss>1?` · miss ${ss.miss}`:''}</b>${pk?`<div><b>Why "${E(pk.text)}" is wrong:</b> ${E(r.diag||'')}</div>${pt?`<div class="hint" style="margin-top:4px">${E(pt.term)} means: ${E(pt.def)}</div>`:''}`:E(r.diag||'Try again.')}${k===mainIdx(q)?`<div style="margin-top:6px">Re-read the highlighted clues and try again, or <button type="button" class="btn small" data-act="explain" data-k="${k}">Show the full explanation</button></div>`:''}${mode==='dummy'&&ss.miss>=2?'<div style="margin-top:4px">Stuck? Use <b>Show me this one</b>.</div>':''}</div>`; reRender(); }
     }
   });
 }
 function completeStep(q,k,st,mode){
-  const s=q.steps[k], ss=st.steps[k]; ss.done=true; ss.fb=`<div class="fb ok"><b class="k">Got it</b>${E(s.why||'')}</div>`;
+  const s=q.steps[k], ss=st.steps[k]; ss.done=true; ss.fb= k===mainIdx(q) ? explainHTML(q,ss.resp,{ok:st.firstTry!==false&&!st.usedShow,firstWrong:st.firstWrong}) : `<div class="fb ok"><b class="k">Got it</b>${E(s.why||'')}</div>`;
   if(mode==='dummy') st.cur=Math.max(st.cur,k+1);
   if(k===mainIdx(q)){ const ok=st.firstTry!==false && !st.usedShow; st.status=ok?'c':'w'; recordMastery(q,ok); }
   reRender(); if(mode==='dummy'){ const nx=$('#step'+(k+1)); if(nx) nx.scrollIntoView({block:'nearest',behavior:'smooth'}); }
@@ -3624,7 +3680,7 @@ function renderWalk(pane,q,i){
   if(w===2) body=`<p class="stem" style="font-size:15px;color:var(--ink-2)">${sp.html(true)}</p><div class="box"><h6>What it really asks</h6>${E(q.target)}</div><div class="box"><h6>When this kind of answer applies</h6>${E(q.tool)}</div>${q.bridge?`<div class="box bridge"><h6>From your background</h6>${E(q.bridge)}</div>`:''}`;
   if(w===3) body=`<p class="ask">${ap.html(true)}</p>`+q.steps.map((s,k)=>{ const rev=st.wtRev[k]; return `<div class="step ${rev?'done':''}"><h5><span class="n">${rev?'✓':k+1}</span>${E(s.label)}</h5><p class="sp">${E(s.think||s.prompt)}</p>${rev?`<div class="reveal"><div class="sol">${E(solText(s))}</div><p style="margin:8px 0 0"><b>Why:</b> ${E(s.why||'')}</p>${s.how?`<p style="margin:4px 0 0"><b>When / how:</b> ${E(s.how)}</p>`:''}</div>`:`<button type="button" class="btn" data-rev="${k}" ${k>0&&!st.wtRev[k-1]?'disabled':''}>Think first, then reveal</button>`}</div>`; }).join('');
   if(w===4) body=`<p class="ask">${ap.html(false)}</p>`+elimHTML(q);
-  if(w===5){ body=`<div class="box"><h6>Answer</h6><div class="sol">${E(solText(q.steps[mainIdx(q)]))}</div><p style="margin:8px 0 0">${E(q.why)}</p></div><div class="box"><h6>How to recognize this type next time</h6>${E(q.recap)}<div style="margin-top:6px;color:var(--ink-2)">${E(q.tool)}</div></div>`; if(st.status==='u'){ st.status='s'; } }
+  if(w===5){ body=explainHTML(q,null,{})+`<div class="box"><h6>How to recognize this type next time</h6>${E(q.tool)}</div>`; if(st.status==='u'){ st.status='s'; } }
   pane.innerHTML=qHead(q,i)+`<div class="wt-nav">${WT.map((t,k)=>`<button type="button" data-wt="${k}" class="${k===w?'on':(k<=st.maxWt?'seen':'')}">${k+1}. ${t}</button>`).join('')}</div>`+body+
     `<div class="actions">${w>0?`<button type="button" class="btn" id="wback">Back</button>`:''}${w<5?`<button type="button" class="btn primary" id="wnext">${WT[w+1]} →</button>`:''}</div>`+navRow(i);
   $$('[data-wt]').forEach(b=>b.onclick=()=>{ st.wt=+b.dataset.wt; renderQ(); });
@@ -3813,8 +3869,7 @@ function reviewItem(q,i){
    <div><b>${E(CT.stripMarks(q.ask))}</b></div>
    ${RUN.mode!=='walk'?`<div><span class="hint">Your answer</span><div class="sol">${E(mine)}</div></div>`:''}
    <div><span class="hint">Correct answer</span><div class="sol">${E(solText(s))}</div></div>
-   ${mis?`<div class="fb no" style="margin:0"><b class="k">Why that choice is tempting</b>${E(mis)}</div>`:''}
-   <div>${E(q.why)}</div><div class="hint">${E(q.recap)}</div>
+   ${explainHTML(q,(s.type==='mc'||s.type==='log')?(RUN.mode==='exam'?st.resp:st.steps[mainIdx(q)].resp):null,{ok:st.status==='c'?true:(st.status==='w'?false:undefined),firstWrong:st.firstWrong})}
    <div class="actions" style="margin-top:4px"><button type="button" class="btn small" onclick="window.__goQ(${i})">Open this question</button></div></div></details>`;
 }
 window.__goQ=i=>{ RUN.finished=false; RUN.viewOnly=true; renderBench(); go(i); };
@@ -3844,27 +3899,218 @@ function renderCalc(){
   <div class="bits">IP    ${nb(bin(ip))}\nMask  ${nb(bin(s.mask))}\nNet   ${nb(bin(s.net))}</div><p class="hint">Navy bits are the network portion (/${p}). Everything after them is the host portion: all 0s = network address, all 1s = broadcast.</p>`;
 }
 
-// ======================= FLASHCARDS =======================
-let FL=null;
-function flashDeck(ex){ const tag={sec:'s',a1:'1',a2:'2'}[ex]; return R.shuffle(CT.acros.filter(a=>a.ex.includes(tag))); }
-function renderFlash(){
-  const box=$('#flash .wrap'); if(!FL||FL.exam!==S.exam) FL={exam:S.exam,deck:flashDeck(S.exam),i:0,flip:false,rev:FL?FL.rev:false,got:0,again:0};
-  const known=store.get('flash',{}); const kx=known[S.exam]||{};
-  const card=FL.deck[FL.i];
-  box.innerHTML=`<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between"><div><h2 style="margin:0;font-size:20px">Acronym flashcards</h2><p class="hint" style="margin:4px 0 0">${FL.deck.length} acronyms used in the ${E(CT.EXAMS[S.exam].code)} objectives, shuffled every session. Tap the card or press Space to flip.</p></div>
-   <div style="display:flex;gap:10px;flex-wrap:wrap">${seg('fexam',EXK.map(k=>[k,CT.EXAMS[k].name]),S.exam)}${seg('frev',[['0','Acronym first'],['1','Meaning first']],FL.rev?'1':'0')}</div></div>
-   <div class="flash-wrap"><div style="display:flex;flex-direction:column;gap:12px">
-     ${card?`<button type="button" class="card" id="fcard" aria-live="polite">${!FL.flip? (FL.rev?`<span class="exp">${E(card.x)}</span><span class="tip">What's the acronym?</span>`:`<span class="big">${E(card.a)}</span><span class="tip">What does it stand for?</span>`) : `<span class="big">${E(card.a)}</span><span class="exp">${E(card.x)}</span>`}</button>
-     <div class="actions" style="margin:0;justify-content:center"><button type="button" class="btn" id="fagain" ${FL.flip?'':'disabled'}>Again (soon)</button><button type="button" class="btn primary" id="fgot" ${FL.flip?'':'disabled'}>Got it</button></div>`:`<div class="card"><span class="exp">Deck finished</span><span class="tip">${FL.got} known · ${FL.again} repeats</span><button type="button" class="btn primary" id="freset">Shuffle a new deck</button></div>`}
-   </div><aside class="panel" style="padding:14px"><h4 class="side-h">This session</h4><div class="kv" style="margin:0"><dt>Left in deck</dt><dd>${FL.deck.length-FL.i}</dd><dt>Got it</dt><dd>${FL.got}</dd><dt>Again</dt><dd>${FL.again}</dd><dt>Known overall</dt><dd>${Object.values(kx).filter(v=>v>=2).length} / ${CT.acros.filter(a=>a.ex.includes({sec:'s',a1:'1',a2:'2'}[S.exam])).length}</dd></div><p class="hint">"Known" means you got a card right in two separate sessions. Cards you miss come back a few cards later.</p><button type="button" class="btn small" id="freset2">Reshuffle</button></aside></div>`;
-  $$('[data-seg="fexam"] button',box).forEach(b=>b.onclick=()=>{ S.exam=b.dataset.v; saveS(); FL=null; renderFlash(); });
-  $$('[data-seg="frev"] button',box).forEach(b=>b.onclick=()=>{ FL.rev=b.dataset.v==='1'; FL.flip=false; renderFlash(); });
-  const fc=$('#fcard'); if(fc) fc.onclick=()=>{ FL.flip=!FL.flip; renderFlash(); $('#fcard')&&$('#fcard').focus(); };
-  const fg=$('#fgot'); if(fg) fg.onclick=()=>{ kx[card.a]=(kx[card.a]||0)+1; known[S.exam]=kx; store.set('flash',known); FL.got++; FL.i++; FL.flip=false; renderFlash(); };
-  const fa=$('#fagain'); if(fa) fa.onclick=()=>{ FL.again++; const pos=Math.min(FL.deck.length,FL.i+R.int(3,6)); FL.deck.splice(pos,0,card); FL.i++; FL.flip=false; renderFlash(); };
-  [$('#freset'),$('#freset2')].forEach(b=>{ if(b) b.onclick=()=>{ FL=null; renderFlash(); }; });
+// ======================= v4: DETAILED EXPLANATIONS =======================
+const TERMIDX=(()=>{ const a=[]; Object.values(CT.terms).forEach(list=>list.forEach(t=>a.push(t))); return a.sort((x,y)=>y.term.length-x.term.length); })();
+const normT=s=>String(s).toLowerCase().replace(/\(.*?\)/g,' ').replace(/[^a-z0-9+./ -]/g,' ').replace(/\s+/g,' ').trim();
+function termFor(text, exam){
+  const n=normT(text); if(!n) return null;
+  const pref=TERMIDX.filter(t=>t.exam===exam).concat(TERMIDX.filter(t=>t.exam!==exam));
+  let hit=pref.find(t=>normT(t.term)===n); if(hit) return hit;
+  hit=pref.find(t=>{ const k=normT(t.term); return k.length>=4 && new RegExp('(^|\\s)'+k.replace(/[.*+?^${}()|[\]\\/]/g,'\\$&')+'($|\\s)').test(n); });
+  return hit||null;
 }
-document.addEventListener('keydown',e=>{ if(TAB!=='flash'||e.target.closest('input,select,textarea')) return; if(e.code==='Space'){ e.preventDefault(); const c=$('#fcard'); if(c) c.click(); } if(FL&&FL.flip){ if(e.key==='1'){ const b=$('#fagain'); b&&b.click(); } if(e.key==='2'||e.key==='Enter'){ const b=$('#fgot'); b&&b.click(); } } });
+function lessonOf(q){ return q.l ? CT.LESSONS.find(L=>L.t===q.l) : null; }
+function respChoice(s,resp){ return (s.type==='mc'&&resp!=null&&s.choices[resp])?s.choices[resp]:null; }
+function explainHTML(q,resp,o){
+  o=o||{}; const s=q.steps[mainIdx(q)]; const ok=o.ok; const L=lessonOf(q);
+  const corr=s.type==='mc'?s.choices.find(c=>c.ok):null; const corrText=corr?corr.text:solText(s);
+  const ct=corr?termFor(corr.text,q.exam):termFor(q.sub||'',q.exam);
+  const why=s.why||q.why||'';
+  const sp=CT.parseMarks(q.stem), ap=CT.parseMarks(q.ask,sp.next); const clues=sp.clues.concat(ap.clues), facts=sp.facts.concat(ap.facts);
+  const mine=respChoice(s,resp);
+  let h=`<div class="xp ${ok===true?'ok':ok===false?'no':''}"><div class="xp-h"><b>${ok===true?'✓ Correct':ok===false?'✗ Not quite':'Explanation'}</b>${s.type==='mc'?`<span>Correct answer: <b>${E(corrText)}</b></span>`:''}</div>`;
+  h+=`<section><h6>Why this is the right answer</h6><p>${E(why)}</p>${ct&&ct.def&&!why.toLowerCase().includes(ct.def.toLowerCase().slice(0,30))?`<p><b>${E(ct.term)}:</b> ${E(ct.def)}</p>`:''}${ct&&ct.tru&&ct.tru!==why?`<p class="xp-fact">Exam fact: ${E(ct.tru)}</p>`:''}${s.type!=='mc'?`<div class="sol">${E(solText(s))}</div>`:''}</section>`;
+  if(clues.length||facts.length) h+=`<section><h6>How the question points to it</h6><ul class="xp-clues">${clues.map(c=>`<li><span class="L">${c.L}</span><span><b>"${E(c.text)}"</b> → ${E(c.means)}</span></li>`).join('')}${facts.map(f=>`<li><span class="F">FACT</span><span><b>${E(f.text)}</b> is the ${E(f.type)}.</span></li>`).join('')}</ul></section>`;
+  if(mine&&!mine.ok){ const mt=termFor(mine.text,q.exam); h+=`<section class="xp-mine"><h6>Why your answer is wrong</h6><p><b>${E(mine.text)}</b>: ${E(mine.mis||'It does not fit every clue.')}</p>${mt&&(!ct||mt.term!==ct.term)?`<p class="hint">${E(mt.term)} actually means: ${E(mt.def)}</p>`:''}</section>`; }
+  if(o.firstWrong!=null&&!mine){ const fw=respChoice(s,o.firstWrong); if(fw&&!fw.ok) h+=`<section class="xp-mine"><h6>Your first answer</h6><p><b>${E(fw.text)}</b>: ${E(fw.mis)}</p></section>`; }
+  if(s.type==='mc'){ const others=s.choices.filter(c=>!c.ok&&c!==mine); if(others.length) h+=`<section><h6>Why the other choices are wrong</h6><ul class="xp-elim">${others.map(c=>{ const t=termFor(c.text,q.exam); return `<li><s>${E(c.text)}</s> <span>${E(c.mis)}${t&&(!ct||t.term!==ct.term)&&!String(c.mis).includes(t.def.slice(0,20))?` <span class="hint">(${E(t.term)}: ${E(t.def)})</span>`:''}</span></li>`; }).join('')}</ul></section>`; }
+  if(s.type==='log'&&resp!=null&&resp!==s.bad) h+=`<section class="xp-mine"><h6>Why the line you picked is not it</h6><p>${E(s.notes[resp]||'')}</p></section>`;
+  if(s.type!=='mc'&&s.type!=='log'&&ok===false&&o.r&&(o.r.diag||o.r.fails)) h+=`<section class="xp-mine"><h6>What went wrong in your answer</h6>${o.r.fails&&o.r.fails.length?`<ul>${o.r.fails.map(f=>`<li>${E(f)}</li>`).join('')}</ul>`:`<p>${E(o.r.diag)}</p>`}${s.how?`<p class="hint">Method: ${E(s.how)}</p>`:''}</section>`;
+  h+=`<section class="xp-rem"><h6>Remember for the exam</h6><p>${E(q.recap||'')}</p>${L&&L.x!==q.recap?`<p><b>Exam tell (${E(L.o)} · ${E(L.t)}):</b> ${E(L.x)}</p>`:(L?`<p class="hint">Messer lesson ${E(L.o)} · ${E(L.t)}</p>`:'')}${q.bridge?`<p class="hint">From your background: ${E(q.bridge)}</p>`:''}${L?`<div class="actions" style="margin-top:6px"><button type="button" class="btn small" data-golesson="${E(L.o)}">Open the ${E(L.t)} lesson</button><a class="btn small ghost" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent('Professor Messer '+L.t+' SY0-701')}">Watch Professor Messer's video</a></div>`:''}</section></div>`;
+  return h;
+}
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-golesson]'); if(!b) return; LESSON_FOCUS=b.dataset.golesson; TAB='lessons'; store.set('tab',TAB); render(); window.scrollTo({top:0}); });
+
+// ======================= v4: GUIDED EXAM WALKTHROUGH =======================
+let GD=Object.assign({exam:null,n:10,speed:1,auto:true},store.get('guided',{}),{qs:null,i:0,step:0,playing:false,tm:null});
+const gdSave=()=>store.set('guided',{exam:GD.exam,n:GD.n,speed:GD.speed,auto:GD.auto});
+function gdTimeline(q){
+  const s=q.steps[mainIdx(q)]; const sp=CT.parseMarks(q.stem), ap=CT.parseMarks(q.ask,sp.next); const T=[];
+  T.push({t:'read',d:2600,note:`Read the whole question once. It is asking: ${q.target||CT.stripMarks(q.ask)}`});
+  sp.clues.concat(ap.clues).forEach(c=>T.push({t:'clue',L:c.L,d:3000,note:`Clue ${c.L}: "${c.text}". ${c.means}`}));
+  sp.facts.concat(ap.facts).forEach((f,k)=>T.push({t:'fact',k,d:2200,note:`Key fact: ${f.text} is the ${f.type}.`}));
+  if(s.type==='mc'){ s.choices.forEach((c,ci)=>{ if(!c.ok) T.push({t:'elim',ci,d:2800,note:`Eliminate ${'ABCDEF'[ci]} (${c.text}): ${c.mis}`}); }); const ci=s.choices.findIndex(c=>c.ok); T.push({t:'select',ci,d:2200,note:`Select ${'ABCDEF'[ci]}: ${s.choices[ci].text}. It is the only option that fits every clue.`}); }
+  else { q.steps.slice(0,-1).forEach((st,k)=>T.push({t:'pre',k,d:3200,note:`${st.label}: ${st.think||st.prompt} → ${solText(st)}`})); T.push({t:'solve',d:3500,note:`Here is the completed ${q.pbq==='cli'?'command and answer':'task'}. ${s.how||''}`}); }
+  T.push({t:'explain',d:9000,note:'Read the explanation, then move on. On the real exam you would not see this, so this is where the learning happens.'});
+  return T;
+}
+function gdStop(){ clearTimeout(GD.tm); GD.tm=null; GD.playing=false; }
+function gdSchedule(){
+  clearTimeout(GD.tm); if(!GD.playing||!GD.qs) return; const q=GD.qs[GD.i]; const T=gdTimeline(q); const a=T[GD.step];
+  if(a.t==='explain'&&!GD.auto){ GD.playing=false; renderGuided(); return; }
+  GD.tm=setTimeout(()=>{ if(GD.step<T.length-1){ GD.step++; } else if(GD.i<GD.qs.length-1){ GD.i++; GD.step=0; } else { GD.playing=false; GD.done=true; } renderGuided(); gdSchedule(); }, a.d/GD.speed);
+}
+function gdStart(){ const ex=GD.exam||S.exam; GD.exam=ex; gdSave(); GD.qs=CT.buildSet({exam:ex,n:GD.n,domains:CT.EXAMS[ex].domains.map((_,i)=>i+1),mix:['scen','fact','pbq']}); GD.i=0; GD.step=0; GD.done=false; GD.playing=true; GD.started=Date.now(); renderGuided(); gdSchedule(); }
+function renderGuided(){
+  const box=$('#guided .wrap'); if(!box) return; const ex=GD.exam||S.exam;
+  if(!GD.qs){
+    box.innerHTML=`<div><h2 style="margin:0;font-size:20px">Guided exam walkthrough</h2><p class="hint" style="margin:4px 0 0;max-width:75ch">Press Start and watch an expert take a simulated exam. For each question it reads the question, highlights the key words and facts, crosses out each wrong answer with the reason, selects the correct answer, and then explains why it is correct. You can pause, rewind or skip at any time.</p></div>
+    <div class="panel" style="padding:14px;display:flex;flex-wrap:wrap;gap:14px;align-items:end">
+      <div class="field"><span class="lbl">Exam</span>${seg('gex',EXK.map(k=>[k,CT.EXAMS[k].name]),ex)}</div>
+      <div class="field"><span class="lbl">Questions</span>${seg('gn',[[10,'10'],[30,'30'],[90,'90 (full exam)']],GD.n)}</div>
+      <div class="field"><span class="lbl">Speed</span>${seg('gsp',[[0.75,'Slow'],[1,'Normal'],[1.5,'Fast'],[2.5,'Very fast']],GD.speed)}</div>
+      <div class="field"><span class="lbl">After each explanation</span>${seg('gau',[['1','Keep going'],['0','Wait for me']],GD.auto?'1':'0')}</div>
+      <button type="button" class="btn primary" id="gstart" style="min-height:44px">▶ Start walkthrough</button></div>
+    <div class="cols2"><div class="panel" style="padding:14px"><h4 class="side-h">What you will see</h4><ol class="steps2"><li><b>Read:</b> the question appears exactly as on the exam.</li><li><b>Highlight:</b> the clue words light up one at a time (lettered A, B, C), with what each one tells you.</li><li><b>Eliminate:</b> each wrong answer is crossed out with the reason it is tempting but wrong.</li><li><b>Select:</b> the correct answer is chosen.</li><li><b>Explain:</b> why it is correct, how the clues lead there, why every other choice is wrong, and the exam tell to remember.</li></ol></div>
+    <div class="panel" style="padding:14px"><h4 class="side-h">Exam pacing</h4><p style="margin:0 0 6px">${E(CT.EXAMS[ex].name)} ${E(CT.EXAMS[ex].code)}: up to 90 questions in 90 minutes, passing ${CT.EXAMS[ex].pass} of 900.</p><ul class="steps2"><li>Aim for about 1 minute per multiple-choice question.</li><li>PBQs come first and take longer: flag them, answer the multiple choice, then come back.</li><li>Never leave a question blank; there is no penalty for guessing.</li></ul></div></div>`;
+    $$('[data-seg="gex"] button',box).forEach(b=>b.onclick=()=>{ GD.exam=b.dataset.v; gdSave(); renderGuided(); });
+    $$('[data-seg="gn"] button',box).forEach(b=>b.onclick=()=>{ GD.n=+b.dataset.v; gdSave(); renderGuided(); });
+    $$('[data-seg="gsp"] button',box).forEach(b=>b.onclick=()=>{ GD.speed=+b.dataset.v; gdSave(); renderGuided(); });
+    $$('[data-seg="gau"] button',box).forEach(b=>b.onclick=()=>{ GD.auto=b.dataset.v==='1'; gdSave(); renderGuided(); });
+    $('#gstart').onclick=gdStart; return;
+  }
+  const q=GD.qs[GD.i], s=q.steps[mainIdx(q)], T=gdTimeline(q), a=T[GD.step]; const done=T.slice(0,GD.step+1);
+  const on=new Set(done.filter(x=>x.t==='clue').map(x=>x.L)), fOn=new Set(done.filter(x=>x.t==='fact').map(x=>x.k));
+  const elim=new Set(done.filter(x=>x.t==='elim').map(x=>x.ci)); const picked=done.some(x=>x.t==='select'), solved=done.some(x=>x.t==='solve'), explained=a.t==='explain';
+  const sp=CT.parseMarks(q.stem), ap=CT.parseMarks(q.ask,sp.next);
+  const left=Math.max(0,90*60-(GD.i*60+Math.round(GD.step*10)));
+  const dn=CT.EXAMS[q.exam].domains[q.d-1].n;
+  box.innerHTML=`<div class="gd">
+   <div class="gd-bar"><b>${E(CT.EXAMS[q.exam].name)} ${E(CT.EXAMS[q.exam].code)} · simulated exam</b><span>Question ${GD.i+1} of ${GD.qs.length}</span><span class="mono">⏱ ${fmtTime(left)}</span></div>
+   <div class="gd-prog"><i style="width:${((GD.i+(GD.step+1)/T.length)/GD.qs.length*100).toFixed(1)}%"></i></div>
+   <div class="panel gd-card"><div class="qhead"><span class="tag dom" style="--dc:${dc(q.d)}">${q.d}.0 ${E(dn)}</span><span class="tag">${E(q.topic)}</span>${q.mix==='pbq'?'<span class="tag pbq">PBQ</span>':''}${q.l?`<span class="tag">Lesson: ${E(q.l)}</span>`:''}</div>
+    <div class="gd-q">${gdMarks(sp,on,fOn,a,0)}</div><p class="ask">${gdMarks(ap,on,fOn,a,sp.facts.length)}</p>
+    ${s.type==='mc'?`<div class="choices">${s.choices.map((c,ci)=>`<div class="choice gd-ch ${elim.has(ci)?'elim':''} ${picked&&c.ok?'right sel':''} ${(a.t==='elim'||a.t==='select')&&a.ci===ci?'now':''}"><span class="L">${'ABCDEF'[ci]}</span><span>${E(c.text)}${elim.has(ci)?`<small class="why">${E(c.mis)}</small>`:''}</span></div>`).join('')}</div>`:`<div id="gdw"></div>${done.filter(x=>x.t==='pre').map(x=>`<div class="fb info"><b class="k">${E(q.steps[x.k].label)}</b>${E(q.steps[x.k].prompt)} → <b>${E(solText(q.steps[x.k]))}</b></div>`).join('')}`}
+    <div class="coach" aria-live="polite"><span class="coach-dot"></span><div><b>${({read:'Read',clue:'Highlight the clue',fact:'Tag the key fact',elim:'Eliminate',select:'Select the answer',pre:'Work the steps',solve:'Complete the PBQ',explain:'Explanation'})[a.t]}</b><p>${E(a.note)}</p></div></div>
+    ${explained?`<div class="gd-x">${explainHTML(q,null,{ok:undefined})}</div>`:''}
+   </div>
+   <div class="gd-ctl"><button type="button" class="btn" id="gprevq" ${GD.i===0?'disabled':''} aria-label="Previous question">⏮</button><button type="button" class="btn" id="gback" aria-label="Step back">◀</button><button type="button" class="btn primary" id="gplay">${GD.playing?'❚❚ Pause':(GD.done?'↺ Replay':'▶ Play')}</button><button type="button" class="btn" id="gfwd" aria-label="Step forward">▶</button><button type="button" class="btn" id="gnextq" ${GD.i>=GD.qs.length-1?'disabled':''} aria-label="Next question">⏭</button>
+    ${seg('gsp2',[[0.75,'0.75×'],[1,'1×'],[1.5,'1.5×'],[2.5,'2.5×']],GD.speed)}<button type="button" class="btn ghost" id="gexit">Exit</button></div>
+   <p class="hint" style="text-align:center;margin:0">Step ${GD.step+1} of ${T.length} · Space = play/pause · ← → = step · Swipe on a phone works too.</p>
+  </div>`;
+  if(s.type!=='mc'&&solved){ const w=$('#gdw'); if(w) mountWidget(w,q,s,{get:()=>null,set:()=>{},locked:true,solution:true,showResult:{ok:true}}); }
+  else if(s.type!=='mc'){ const w=$('#gdw'); if(w) mountWidget(w,q,s,{get:()=>null,set:()=>{},locked:true}); }
+  const go2=(i,st)=>{ GD.i=i; GD.step=st; GD.done=false; renderGuided(); gdSchedule(); };
+  $('#gplay').onclick=()=>{ if(GD.done){ go2(0,0); GD.playing=true; gdSchedule(); renderGuided(); return; } GD.playing=!GD.playing; renderGuided(); gdSchedule(); };
+  $('#gback').onclick=()=>{ if(GD.step>0) go2(GD.i,GD.step-1); else if(GD.i>0) go2(GD.i-1,gdTimeline(GD.qs[GD.i-1]).length-1); };
+  $('#gfwd').onclick=()=>{ if(GD.step<T.length-1) go2(GD.i,GD.step+1); else if(GD.i<GD.qs.length-1) go2(GD.i+1,0); };
+  $('#gprevq').onclick=()=>go2(GD.i-1,0); $('#gnextq').onclick=()=>go2(GD.i+1,0);
+  $('#gexit').onclick=()=>{ gdStop(); GD.qs=null; renderGuided(); };
+  $$('[data-seg="gsp2"] button',box).forEach(b=>b.onclick=()=>{ GD.speed=+b.dataset.v; gdSave(); renderGuided(); gdSchedule(); });
+  const now=$('.gd .now')||(a.t==='explain'?$('.gd-x'):null)||$('.gd .coach'); if(now&&GD.playing) now.scrollIntoView({block:a.t==='explain'?'start':'center',behavior:'smooth'});
+}
+function gdMarks(p,on,fOn,a,fBase){ // re-render parsed marks with guided visibility
+  let fi=0; const src=p.html(true);
+  return src.replace(/<mark class="clue"><sup>([A-Z])<\/sup>/g,(m,L)=>`<mark class="clue g ${on.has(L)?'on':''} ${a.t==='clue'&&a.L===L?'now':''}"><sup>${L}</sup>`).replace(/<span class="fact"/g,()=>{ const k=fBase+(fi++); return `<span class="fact g ${fOn.has(k)?'on':''} ${a.t==='fact'&&a.k===k?'now':''}"`; });
+}
+document.addEventListener('keydown',e=>{ if(TAB!=='guided'||!GD.qs||e.target.closest('input,select,textarea')) return; if(e.code==='Space'){ e.preventDefault(); const b=$('#gplay'); b&&b.click(); } if(e.key==='ArrowRight'){ const b=$('#gfwd'); b&&b.click(); } if(e.key==='ArrowLeft'){ const b=$('#gback'); b&&b.click(); } });
+(function(){ let x0=null,y0=null; document.addEventListener('touchstart',e=>{ if(TAB!=='guided'||!GD.qs||!e.target.closest('.gd-card')||e.target.closest('.scroll-x,.fw,.loglist,.match,.sol')){ x0=null; return; } x0=e.touches[0].clientX; y0=e.touches[0].clientY; },{passive:true});
+ document.addEventListener('touchend',e=>{ if(x0==null) return; const dx=e.changedTouches[0].clientX-x0, dy=e.changedTouches[0].clientY-y0; x0=null; if(Math.abs(dx)<70||Math.abs(dy)>Math.abs(dx)*0.6) return; const b=$(dx<0?'#gfwd':'#gback'); b&&b.click(); },{passive:true}); })();
+
+// ======================= v4: FLASHCARDS =======================
+const CONFUSED=[
+['Authentication vs authorization','Authentication proves who you are (password, MFA). Authorization decides what you may do once you are in (permissions, ACLs).'],
+['Hashing vs encryption','Hashing is one-way and proves integrity. Encryption is reversible with a key and protects confidentiality.'],
+['Symmetric vs asymmetric','Symmetric uses one shared key and is fast (AES), used for bulk data. Asymmetric uses a public/private pair (RSA, ECC), used for key exchange and signatures.'],
+['Digital signature: which key?','The sender signs with their PRIVATE key; anyone verifies with the sender\'s PUBLIC key. That gives integrity and non-repudiation.'],
+['Encrypting to someone: which key?','Encrypt with the RECIPIENT\'S public key; only their private key decrypts it.'],
+['IDS vs IPS','An IDS watches and alerts (passive, often out of band). An IPS sits inline and can block.'],
+['Vulnerability scan vs penetration test','A scan finds and lists possible weaknesses. A pen test actively exploits them to prove impact, with written permission (rules of engagement).'],
+['False positive vs false negative','False positive: an alert fires but nothing bad happened. False negative: something bad happened and nothing alerted (worse).'],
+['RTO vs RPO','RTO is how long you can be down (time to restore). RPO is how much data you can lose (time since last good backup).'],
+['MTTR vs MTBF','MTTR is average time to repair. MTBF is average time between failures (reliability).'],
+['Full vs incremental vs differential backup','Full copies everything. Incremental copies changes since the last backup of any kind (fast backup, slow restore). Differential copies changes since the last full (restore = full + latest differential).'],
+['Hot vs warm vs cold site','Hot: ready to run now, most expensive. Warm: hardware in place, needs data and setup. Cold: space and power only, cheapest and slowest.'],
+['Risk avoidance vs transference vs acceptance vs mitigation','Avoid: stop the activity. Transfer: shift it (insurance, contract). Accept: document and live with it. Mitigate: add controls to reduce it.'],
+['Quantitative vs qualitative risk','Quantitative uses numbers: SLE = AV × EF, ALE = SLE × ARO. Qualitative uses ratings like high/medium/low on a heat map.'],
+['Phishing vs spear phishing vs whaling','Phishing is mass email. Spear phishing targets a specific person or group. Whaling targets executives.'],
+['Vishing vs smishing','Vishing uses voice calls. Smishing uses SMS/text messages.'],
+['Virus vs worm','A virus needs a user to run something. A worm spreads by itself across the network.'],
+['Trojan vs RAT','A Trojan pretends to be legitimate software. A RAT (remote access Trojan) also gives the attacker remote control.'],
+['Logic bomb vs time bomb','A logic bomb fires when a condition is met (for example, an employee removed from payroll). It is often planted by an insider.'],
+['Password spraying vs brute force','Spraying tries one or a few common passwords across MANY accounts (avoids lockout). Brute force tries many passwords against ONE account.'],
+['Credential stuffing','Reusing username/password pairs leaked from another breach. The defense is MFA and not reusing passwords.'],
+['XSS vs CSRF','XSS injects script that runs in the victim\'s browser. CSRF tricks a logged-in browser into sending a request the user did not intend.'],
+['SQL injection fix','Use parameterized queries (prepared statements) and input validation. A WAF helps but is not the root fix.'],
+['On-path (MITM) vs replay','On-path intercepts and can alter traffic live. Replay captures valid traffic and resends it later; timestamps and nonces stop it.'],
+['Tailgating vs piggybacking','Tailgating: following someone in without their knowledge. Piggybacking: the person knowingly lets you in. Fix: access control vestibule (mantrap) and training.'],
+['Preventive vs detective vs corrective','Preventive stops it (lock, firewall). Detective notices it (camera, IDS, log review). Corrective fixes it afterward (restore backup, patch).'],
+['Deterrent vs compensating vs directive','Deterrent discourages (warning sign). Compensating is an alternate control when the main one is not possible. Directive tells people what to do (policy).'],
+['Data owner vs custodian vs processor','Owner is accountable and classifies the data. Custodian handles day-to-day protection (backups, access). Processor handles data on behalf of the controller.'],
+['Data at rest vs in transit vs in use','At rest: stored (full-disk encryption). In transit: moving (TLS, IPsec). In use: in memory being processed (secure enclaves).'],
+['Tokenization vs masking','Tokenization swaps the value for a token that maps back in a secure vault. Masking hides part of the value (****1234) and usually cannot be reversed.'],
+['Order of volatility (collect first to last)','CPU registers/cache → RAM → swap/temp files → disk → remote logs → backups/archives.'],
+['Incident response order','Preparation → Detection → Analysis → Containment → Eradication → Recovery → Lessons learned.'],
+['Chain of custody vs legal hold','Chain of custody documents everyone who handled evidence. Legal hold orders that relevant data must be preserved and not deleted.'],
+['SAML vs OAuth vs OpenID Connect','SAML: XML-based SSO for web apps. OAuth: authorization (lets an app access something on your behalf). OIDC: authentication layer on top of OAuth.'],
+['RADIUS vs TACACS+','RADIUS (UDP) combines authentication and authorization and is common for network/VPN/Wi-Fi access. TACACS+ (TCP 49) separates AAA and encrypts the whole packet; common for device administration.'],
+['WPA2 vs WPA3','WPA2-PSK is vulnerable to offline dictionary attacks. WPA3 uses SAE, which resists those attacks.'],
+['Allow list vs deny list','An allow list permits only approved items (stronger). A deny list blocks known bad items and allows everything else.'],
+['SPF vs DKIM vs DMARC','SPF lists the servers allowed to send for a domain. DKIM signs the message. DMARC tells receivers what to do when SPF/DKIM fail, and sends reports.'],
+['Jump server vs proxy','A jump server is a hardened host used to administer a secure zone. A proxy forwards client traffic (and can filter or cache it).'],
+['SOAR vs SIEM','A SIEM collects and correlates logs and alerts. SOAR automates the response using playbooks.'],
+];
+const CMDS=[['ipconfig /all','Show IP, mask, gateway, DNS, MAC and DHCP details','s12'],['ping','Test whether a host replies (ICMP echo)','s12'],['tracert / traceroute','Show each router hop to a destination','s12'],['nslookup / dig','Query DNS records','s12'],['netstat -ano','List connections and listening ports with process IDs','s12'],['nmap','Scan hosts for open ports and services','s'],['tcpdump','Capture packets from the command line','s'],['Wireshark','Capture and analyze packets with a GUI','s'],['curl','Make HTTP requests from the command line','s2'],['hping','Craft custom TCP/IP packets for testing','s'],['sfc /scannow','Repair protected Windows system files','2'],['DISM /RestoreHealth','Repair the Windows component store','2'],['chkdsk /f /r','Fix file-system errors (/r also finds bad sectors)','2'],['gpupdate /force','Reapply Group Policy now','s2'],['gpresult /r','Show which Group Policies applied','s2'],['whoami /groups','Show your group memberships (privilege check)','s2'],['net user','View or manage user accounts','2'],['robocopy /MIR','Mirror a folder (deletes extras in the destination)','2'],['diskpart','Command-line disk and partition management','2'],['chmod 640','Set permissions: owner rw, group r, others none','s2'],['chown user:group','Change a file\'s owner and group','s2'],['grep','Search text and logs for a pattern','s2'],['ps aux / top','List processes / live CPU and memory use','s2'],['df -h / du -sh','Free space per file system / size of a folder','2'],['sudo','Run one command as root','s2'],['apt / dnf','Install packages on Ubuntu / Fedora','2'],['sha256sum','Compute a file hash to verify integrity','s'],['logger','Send a message to syslog from the command line','s']];
+function flashCards(deck,exam){
+  const tag={sec:'s',a1:'1',a2:'2'}[exam]; const id=(k,x)=>`${deck}:${exam}:${k}`;
+  if(deck==='acro') return CT.acros.filter(a=>a.ex.includes(tag)).map(a=>({id:id(a.a),f:a.a,fs:'What does it stand for?',b:a.x,big:true}));
+  if(deck==='terms') return CT.terms[exam].map(t=>({id:id(t.term),f:t.term,fs:t.cat,b:t.def,extra:'Exam fact: '+t.tru,d:t.d}));
+  if(deck==='ports') return CT.PORTS.filter(p=>p[4].includes(tag)).map(p=>({id:id(p[0]+p[2]),f:p[2],fs:'Which port and protocol?',b:`${p[0]} ${p[1]}`,extra:p[3]+(p[5]?' · Secure version: '+p[5]:''),big:true}));
+  if(deck==='cmds') return CMDS.filter(c=>c[2].includes(tag)).map(c=>({id:id(c[0]),f:c[0],fs:'What does it do?',b:c[1],mono:true})).concat(exam==='a2'?CT.TOOLS2.map(t=>({id:id(t[0]),f:t[0],fs:'What is it for?',b:t[1],mono:true})):[]);
+  if(deck==='conf') return exam==='sec'?CONFUSED.map(c=>({id:id(c[0]),f:c[0],fs:'What is the difference?',b:c[1]})):[];
+  if(deck==='tells') return exam==='sec'?CT.LESSONS.map(L=>({id:id(L.t),f:L.t,fs:`${L.o} · What is the exam tell?`,b:L.x,extra:L.k.join(' · ')})):[];
+  return [];
+}
+const DECKS=[['acro','Acronyms'],['terms','Key terms'],['ports','Ports'],['cmds','Commands & tools'],['conf','Commonly confused'],['tells','Exam tells (Messer lessons)'],['weak','My weak cards']];
+let FC=null;
+function fcBoxes(){ let b=store.get('fbox',null); if(!b){ b={}; const old=store.get('flash',{}); Object.keys(old).forEach(ex=>Object.keys(old[ex]||{}).forEach(a=>{ b[`acro:${ex}:${a}`]={b:Math.min(5,old[ex][a]),t:0}; })); store.set('fbox',b); } return b; }
+function fcBuild(){
+  const ex=S.exam; const bx=fcBoxes(); let cards;
+  if(FC.deck==='weak') cards=DECKS.slice(0,6).flatMap(d=>flashCards(d[0],ex)).filter(c=>bx[c.id]&&bx[c.id].b<=1);
+  else cards=flashCards(FC.deck,ex);
+  if(FC.dom&&FC.deck==='terms') cards=cards.filter(c=>c.d===FC.dom);
+  cards=R.shuffle(cards).sort((a,b)=>((bx[a.id]||{b:0}).b)-((bx[b.id]||{b:0}).b));
+  FC.all=cards; FC.q=cards.slice(); FC.flip=false; FC.got=0; FC.again=0;
+}
+function renderFlash(){
+  const box=$('#flash .wrap');
+  if(!FC||FC.exam!==S.exam){ FC=Object.assign({deck:'acro',dom:0,rev:false},store.get('fcset',{}),{exam:S.exam}); if(S.exam!=='sec'&&(FC.deck==='tells'||FC.deck==='conf')) FC.deck='terms'; fcBuild(); }
+  const bx=fcBoxes(); const c=FC.q[0]; const tot=flashCards(FC.deck==='weak'?'terms':FC.deck,S.exam).length;
+  const mastered=FC.all.filter(x=>(bx[x.id]||{b:0}).b>=3).length;
+  const front=c?(FC.rev?`<span class="exp">${E(c.b)}</span><span class="tip">${FC.deck==='ports'?'Which protocol uses this?':'Name the term'}</span>`:`<span class="${c.big?'big':(c.mono?'big mono-s':'big term')}">${E(c.f)}</span><span class="tip">${E(c.fs)}</span>`):'';
+  const back=c?`<span class="tip">${E(FC.rev?c.fs:c.f)}</span><span class="${c.big&&FC.rev?'big':'exp'}">${E(FC.rev?c.f:c.b)}</span>${c.extra?`<span class="fx">${E(c.extra)}</span>`:''}`:'';
+  box.innerHTML=`<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between"><div><h2 style="margin:0;font-size:20px">Flashcards</h2><p class="hint" style="margin:4px 0 0;max-width:70ch">Spaced repetition: cards you miss come back soon, cards you know move up a box and show up less. Progress is saved in this browser.</p></div>
+   <div style="display:flex;gap:10px;flex-wrap:wrap">${seg('fexam',EXK.map(k=>[k,CT.EXAMS[k].name]),S.exam)}${seg('frev',[['0','Term first'],['1','Answer first']],FC.rev?'1':'0')}</div></div>
+   <div class="chips" role="group" aria-label="Decks">${DECKS.filter(d=>(d[0]!=='tells'&&d[0]!=='conf')||S.exam==='sec').map(([k,l])=>`<button type="button" class="chip" data-deck="${k}" aria-pressed="${FC.deck===k}"><i></i>${E(l)} <span class="hint">${k==='weak'?DECKS.slice(0,6).flatMap(d=>flashCards(d[0],S.exam)).filter(x=>bx[x.id]&&bx[x.id].b<=1).length:flashCards(k,S.exam).length}</span></button>`).join('')}</div>
+   ${FC.deck==='terms'?`<div class="chips">${[0].concat(CT.EXAMS[S.exam].domains.map((_,i)=>i+1)).map(d=>`<button type="button" class="chip" data-fdom="${d}" style="--dc:${d?dc(d):'var(--navy)'}" aria-pressed="${FC.dom===d}"><i></i>${d?d+'.0 '+E(shortDom[S.exam][d-1]):'All domains'}</button>`).join('')}</div>`:''}
+   <div class="flash-wrap"><div style="display:flex;flex-direction:column;gap:12px">
+     ${c?`<button type="button" class="card ${FC.flip?'flipped':''}" id="fcard" aria-live="polite">${FC.flip?back:front}</button>
+     <div class="actions fc-act" style="margin:0;justify-content:center"><button type="button" class="btn" id="fagain" ${FC.flip?'':'disabled'}>✗ Again <span class="hint">1</span></button><button type="button" class="btn" id="fhard" ${FC.flip?'':'disabled'}>~ Hard <span class="hint">2</span></button><button type="button" class="btn primary" id="fgot" ${FC.flip?'':'disabled'}>✓ Got it <span class="hint">3</span></button></div>`:`<div class="card"><span class="exp">${FC.all.length?'Deck finished':'No cards here yet'}</span><span class="tip">${FC.all.length?`${FC.got} known · ${FC.again} to review again`:(FC.deck==='weak'?'Cards you mark "Again" collect here.':'')}</span>${FC.all.length?'<button type="button" class="btn primary" id="freset">Go again</button>':''}</div>`}
+   </div><aside class="panel" style="padding:14px"><h4 class="side-h">Progress</h4><div class="kv" style="margin:0"><dt>Left this round</dt><dd>${FC.q.length}</dd><dt>Got it</dt><dd>${FC.got}</dd><dt>Again</dt><dd>${FC.again}</dd><dt>Mastered (box 3+)</dt><dd>${mastered} / ${FC.all.length}</dd></div>
+     <div class="boxes">${[0,1,2,3,4,5].map(n=>{ const k=FC.all.filter(x=>((bx[x.id]||{b:0}).b)===n).length; return `<div><i style="height:${FC.all.length?Math.max(3,k/FC.all.length*60):3}px"></i><span>${n}</span></div>`; }).join('')}</div><p class="hint">Boxes 0–5. Space flips, 1 = again, 2 = hard, 3 = got it.</p><button type="button" class="btn small" id="freset2">Reshuffle deck</button></aside></div>`;
+  const save=()=>store.set('fcset',{deck:FC.deck,dom:FC.dom,rev:FC.rev});
+  $$('[data-seg="fexam"] button',box).forEach(b=>b.onclick=()=>{ S.exam=b.dataset.v; saveS(); FC=null; renderFlash(); });
+  $$('[data-seg="frev"] button',box).forEach(b=>b.onclick=()=>{ FC.rev=b.dataset.v==='1'; FC.flip=false; save(); renderFlash(); });
+  $$('[data-deck]',box).forEach(b=>b.onclick=()=>{ FC.deck=b.dataset.deck; FC.dom=0; save(); fcBuild(); renderFlash(); });
+  $$('[data-fdom]',box).forEach(b=>b.onclick=()=>{ FC.dom=+b.dataset.fdom; save(); fcBuild(); renderFlash(); });
+  const fc=$('#fcard'); if(fc) fc.onclick=()=>{ FC.flip=!FC.flip; renderFlash(); const n=$('#fcard'); n&&n.focus(); };
+  const mark=(kind)=>{ const B=fcBoxes(); const r=B[c.id]||{b:0}; FC.q.shift();
+    if(kind==='again'){ r.b=0; FC.again++; FC.q.splice(Math.min(FC.q.length,R.int(3,5)),0,c); }
+    else if(kind==='hard'){ r.b=Math.max(1,r.b); FC.q.splice(Math.min(FC.q.length,R.int(7,10)),0,c); }
+    else { r.b=Math.min(5,r.b+1); FC.got++; }
+    r.t=Date.now(); B[c.id]=r; store.set('fbox',B); FC.flip=false; renderFlash(); };
+  const fa=$('#fagain'), fh=$('#fhard'), fg=$('#fgot'); if(fa) fa.onclick=()=>mark('again'); if(fh) fh.onclick=()=>mark('hard'); if(fg) fg.onclick=()=>mark('got');
+  [$('#freset'),$('#freset2')].forEach(b=>{ if(b) b.onclick=()=>{ fcBuild(); renderFlash(); }; });
+}
+document.addEventListener('keydown',e=>{ if(TAB!=='flash'||e.target.closest('input,select,textarea')) return; if(e.code==='Space'){ e.preventDefault(); const c=$('#fcard'); if(c) c.click(); } if(FC&&FC.flip){ const m={'1':'#fagain','2':'#fhard','3':'#fgot','Enter':'#fgot'}[e.key]; if(m){ const b=$(m); b&&b.click(); } } });
+// swipe on flashcard: left = again, right = got it (after flipping)
+(function(){ let x0=null; document.addEventListener('touchstart',e=>{ x0=(TAB==='flash'&&e.target.closest('#fcard'))?e.touches[0].clientX:null; },{passive:true}); document.addEventListener('touchend',e=>{ if(x0==null||!FC||!FC.flip) return; const dx=e.changedTouches[0].clientX-x0; x0=null; if(Math.abs(dx)<80) return; const b=$(dx<0?'#fagain':'#fgot'); b&&b.click(); },{passive:true}); })();
+
+// ======================= v4: FREE RESOURCES =======================
+const FREE_RES={sec:[['Professor Messer: free SY0-701 video course','https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/sy0-701-comptia-security-plus-course/','Every lesson free. The Lessons tab follows this course, lesson by lesson.'],['Professor Messer: SY0-701 study resources','https://www.professormesser.com/sy0-701-secplus-resources/','Monthly live study group replays (free) plus optional paid notes and practice exams.'],['Professor Messer: SY0-701 pop quizzes','https://www.professormesser.com/category/security-plus/sy0-701/sy0-701-pop-quiz/','Short free quiz questions; good for daily warm-ups.'],['CompTIA: official Security+ exam page and objectives','https://www.comptia.org/en-us/certifications/security/v7/','The objectives list is the real syllabus. Every question here maps to one.'],['CyberKraft: free PBQ walkthroughs on YouTube','https://www.youtube.com/results?search_query=CyberKraft+Security%2B+PBQ','Firewall, hardening, log and incident PBQs worked step by step. The PBQ lab mirrors these topics.'],['r/CompTIA','https://www.reddit.com/r/CompTIA/','Recent test-taker reports on what showed up and which resources helped.']],
+ a1:[['Professor Messer: free A+ training','https://www.professormesser.com/','Free videos for 220-1201 and 220-1202, plus monthly study groups.'],['CompTIA: official A+ exam page','https://www.comptia.org/en-us/certifications/a/','Objectives for Core 1 and Core 2.'],['r/CompTIA','https://www.reddit.com/r/CompTIA/','Test-taker reports and study tips.']]};
+FREE_RES.a2=FREE_RES.a1;
+function freeResHTML(ex){ return `<div class="panel" style="padding:14px"><h4 class="side-h">Free study material this app is built around</h4><ul class="cklist">${FREE_RES[ex].map(([t,u,d])=>`<li><div><a href="${u}" target="_blank" rel="noopener"><b>${E(t)}</b></a><div class="hint">${E(d)}</div></div></li>`).join('')}</ul><p class="hint" style="margin:8px 0 0">Questions, notes and explanations here are written for this app. They follow the topics and lesson order of these free resources but don't copy their content.</p></div>`; }
 
 // ======================= STUDY PLAN =======================
 const OBJ={
@@ -4001,12 +4247,13 @@ function renderPbqLab(){
 let LESSON_FOCUS=null; let LQ='';
 function renderLessons(){
   const box=$('#lessons .wrap');
-  if(S.exam!=='sec'){ box.innerHTML=`<div><h2 style="margin:0;font-size:20px">Lessons</h2></div><div class="fb info">The lesson guide follows Professor Messer's SY0-701 Security+ course, so it covers Security+ only. <button type="button" class="btn small" id="tosec">Switch to Security+</button></div>`; $('#tosec').onclick=()=>{ S.exam='sec'; saveS(); renderLessons(); }; return; }
+  if(S.exam!=='sec'){ box.innerHTML=`<div><h2 style="margin:0;font-size:20px">Lessons</h2></div><div class="fb info">The lesson guide follows Professor Messer's SY0-701 Security+ course, so it covers Security+ only. <button type="button" class="btn small" id="tosec">Switch to Security+</button></div>${freeResHTML(S.exam)}`; $('#tosec').onclick=()=>{ S.exam='sec'; saveS(); renderLessons(); }; return; }
   const pre=lastPretest('sec'); const weakO=new Set(pre?pathItems('sec',pre).map(x=>x.o):[]); const weakL=new Set(pre?Object.values(pre.byObj).flatMap(v=>v.les):[]);
   const ml=((MAST.sec||{}).l)||{}; const q=LQ.toLowerCase();
   const doms=CT.EXAMS.sec.domains;
   const lessons=CT.LESSONS.filter(L=>!q||(L.t+' '+L.k.join(' ')+' '+L.x+' '+L.o).toLowerCase().includes(q)).filter(L=>!LESSON_ONLYWEAK||weakO.has(L.o));
   box.innerHTML=`<div><h2 style="margin:0;font-size:20px">Lessons · SY0-701</h2><p class="hint" style="margin:4px 0 0;max-width:80ch">${CT.LESSONS.length} lessons in the same order and with the same titles as <a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/sy0-701-comptia-security-plus-course/" target="_blank" rel="noopener">Professor Messer's free SY0-701 course</a>. Watch the video, read the key points here, then press Practice to test that lesson right away. The notes are written for this app, not copied from the videos.</p></div>
+  ${freeResHTML('sec')}
   <div class="panel" style="padding:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center"><input class="search" id="lq" type="search" placeholder="Search lessons: OCSP, spraying, RTO…" value="${E(LQ)}" style="margin:0;max-width:340px" aria-label="Search lessons"><button type="button" class="chip" id="lweak" aria-pressed="${LESSON_ONLYWEAK}" ${pre?'':'disabled'}><i></i>Only my pretest misses ${pre?`(${weakO.size} objectives)`:'(take the pretest first)'}</button><span class="hint">${lessons.length} shown</span></div>
   ${doms.map((D,di)=>{ const ls=lessons.filter(L=>L.o[0]===String(di+1)); if(!ls.length) return ''; const objs=[...new Set(ls.map(L=>L.o))];
     return `<section class="ldom" style="--dc:${dc(di+1)}"><h3>${di+1}.0 ${E(D.n)} <span class="hint">${D.w}% of the exam</span></h3>${objs.map(o=>`<div class="lobj" id="obj-${o.replace('.','-')}"><h4>${o} ${E(CT.OBJ_TITLES[o])} ${weakO.has(o)?'<span class="flag">Pretest miss</span>':''} <button type="button" class="btn small" data-po="${o}">Drill objective</button></h4><div class="lgrid">${ls.filter(L=>L.o===o).map(L=>{ const m=ml[L.t]; const p=m&&m.n?Math.round(m.c/m.n*100):null; return `<article class="lcard ${weakL.has(L.t)?'weak':''}"><header><b>${E(L.t)}</b>${p!=null?`<span class="mono hint">${p}% · ${m.n}</span>`:''}</header><ul>${L.k.map(k=>`<li>${E(k)}</li>`).join('')}</ul><p class="tell"><b>Exam tell:</b> ${E(L.x)}</p><div class="actions" style="margin:0"><button type="button" class="btn small primary" data-pl="${E(L.t)}">Practice (5)</button><a class="btn small ghost" href="https://www.youtube.com/results?search_query=${encodeURIComponent('Professor Messer '+L.t+' SY0-701')}" target="_blank" rel="noopener">Find the video</a></div></article>`; }).join('')}</div></div>`).join('')}</section>`; }).join('')||'<p class="empty">No lessons match.</p>'}`;
@@ -4028,7 +4275,7 @@ $$('.drawer').forEach(d=>d.addEventListener('click',e=>{ if(e.target===d||e.targ
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeDrawers(); openTerm(false); } });
 $('#fab').onclick=()=>openTerm(!$('#term').classList.contains('open'));
 window.addEventListener('resize',()=>{ if(RUN&&!RUN.finished) updateFab(); });
-window.__csl={get run(){return RUN;},go,finish,startSet,startPretest,launch};
+window.__csl={get run(){return RUN;},go,finish,startSet,startPretest,launch,get GD(){return GD;},get FC(){return FC;},gdTimeline,renderGuided,explainHTML,termFor};
 // ---- mobile: swipe between questions ----
 (function(){ let x0=null,y0=null,t0=0;
   document.addEventListener('touchstart',e=>{ const t=e.target; if(!RUN||RUN.finished||TAB!=='practice'||!t.closest('#qpane')||t.closest('.scroll-x,.fw,.loglist,.qgrid,.term,.match,.olist,input,select,textarea,.sol,.bits')){ x0=null; return; } x0=e.touches[0].clientX; y0=e.touches[0].clientY; t0=Date.now(); },{passive:true});

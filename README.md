@@ -5,11 +5,14 @@ A free, mobile-friendly practice platform for **CompTIA Security+ (SY0-701)** an
 **Live site:** https://ddjefferson.github.io/cert-study-lab/
 
 ## What's inside
-- **Practice:** fresh, randomized questions every set in four modes: Walkthrough, Tutors for Dummies, Tutor and timed Exam practice (90 questions, 90 minutes).
+- **Practice:** fresh, randomized questions every set in four modes: Walkthrough, Tutors for Dummies, Tutor and timed Exam practice (90 questions, 90 minutes). Every answer, right or wrong, gets a detailed explanation: why the correct answer is right, how the question's clue words point to it, why your pick is wrong, why each other choice is wrong, and the exam tell to remember, with a link to the matching Messer lesson.
+- **Guided exam:** press Start and watch a simulated exam being taken. Each question's key words are highlighted one at a time, wrong answers are crossed out with the reason, the correct answer is selected, and then it is explained. Play, pause, step, change speed or skip.
 - **Pretest:** about 40 questions covering every SY0-701 objective, with a study path ordered by exam weight.
 - **PBQ lab:** performance-based questions only. Firewall rule builder, hardening configs, log analysis, a Windows/Linux terminal simulator, drag-to-match and ordering.
 - **Lessons:** 120 lesson notes that follow the order and titles of Professor Messer's free SY0-701 course, each with a Practice button.
-- **Flashcards, study plan, ports reference and subnet calculator.**
+- **Flashcards:** spaced-repetition decks for acronyms, key terms (filter by domain), ports, commands and tools, commonly confused concepts and Messer lesson exam tells, plus a deck of your weak cards.
+- **Free resources:** links to Professor Messer's free course, study groups and pop quizzes, CompTIA's objectives, CyberKraft PBQ videos and r/CompTIA.
+- **Study plan, ports reference and subnet calculator.**
 
 ## Use it on your phone
 Open the live site, then use **Share → Add to Home Screen** (iPhone) or **Install app** (Android/Chrome). After the first visit it also works offline.

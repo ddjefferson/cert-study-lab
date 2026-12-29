@@ -24,3 +24,10 @@ Unofficial study aid, not affiliated with or endorsed by CompTIA, Professor Mess
 
 ## Development
 The site is a single static `index.html` built from `src/` by `node build.js` (which also writes `sw.js`). `test/ui.js` runs a Playwright smoke test at phone, tablet and desktop sizes.
+
+## AML Prep Lab (ACAMS prep)
+A second, separate site lives in `acams/` and is published at https://ddjefferson.github.io/cert-study-lab/acams/
+
+It has an 8-section study guide (also as PDFs in `acams/pdf/`), 74 practice questions with timed exam mode, 68 spaced-repetition flashcards, red-flag scenarios, a study plan and a cost-saving page. It is an unofficial study aid built from public sources and does not reproduce ACAMS content.
+
+To change content, edit `acams-src/content_guide.py` or `acams-src/content_quiz.py` and run `python3 acams-src/build.py` (needs `reportlab`). That regenerates `acams/data.js` and the PDFs.

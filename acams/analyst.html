@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AML Analyst Track</title>
+<meta name="description" content="Practice the work of an entry-level AML analyst on invented cases: red flags, decisions, SAR narratives, interview prep and a portfolio. Unofficial, not affiliated with ACAMS.">
+<meta name="theme-color" content="#0f3d4a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{
+  --bg:#f4f6f8;--surface:#fff;--surface-2:#eaf0f2;--line:#d6dee3;--ink:#14212b;--ink-2:#44525d;--ink-3:#68757f;
+  --brand:#0f3d4a;--brand-2:#14677a;--brand-tint:#e0f0f3;--on-brand:#fff;
+  --ok:#1b7a4b;--ok-tint:#e1f3e9;--bad:#b3372d;--bad-tint:#f8e5e3;--warn:#8f6400;--warn-tint:#fbf0d3;
+  --radius:12px;--shadow:0 1px 2px rgba(16,24,40,.06),0 4px 14px rgba(16,24,40,.06);
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0d1418;--surface:#141d23;--surface-2:#1a262d;--line:#26353e;--ink:#e5edf1;--ink-2:#b0bec6;--ink-3:#85939c;
+  --brand:#7fc8d9;--brand-2:#9bd5e3;--brand-tint:#16303a;--on-brand:#0d1418;
+  --ok:#5fc48f;--ok-tint:#14291f;--bad:#ec8a80;--bad-tint:#331a18;--warn:#e2b54f;--warn-tint:#2e2612;
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);padding-top:env(safe-area-inset-top)}
+[hidden]{display:none!important}
+a{color:var(--brand-2)}
+header.top{background:var(--brand);color:var(--on-brand);position:sticky;top:0;z-index:10}
+header.top .in{max-width:1000px;margin:0 auto;padding:10px 16px 0;display:flex;flex-direction:column;gap:6px}
+.brand{display:flex;align-items:baseline;gap:10px}
+.brand b{font-size:19px;letter-spacing:.2px}
+.brand span{font-size:12px;opacity:.8}
+@media(max-width:620px){.brand span{display:none}.brand b{white-space:nowrap}}
+nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin:0 -8px;padding:0 8px}
+nav::-webkit-scrollbar{display:none}
+nav a{color:inherit;text-decoration:none;padding:9px 12px;font-size:14px;font-weight:600;white-space:nowrap;border-bottom:3px solid transparent;opacity:.82}
+nav a[aria-current=page]{opacity:1;border-color:var(--on-brand)}
+main{max-width:1000px;margin:0 auto;padding:18px 16px 80px}
+h1{font-size:26px;line-height:1.2;margin:4px 0 8px}
+h2{font-size:19px;margin:22px 0 8px}
+h3{font-size:16px;margin:16px 0 6px;color:var(--brand-2)}
+p{margin:0 0 10px}
+.lead{color:var(--ink-2);font-size:17px}
+.muted{color:var(--ink-3);font-size:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.btn{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:600;padding:10px 16px;border-radius:10px;cursor:pointer;min-height:44px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:hover{border-color:var(--brand-2)}
+.btn.primary{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
+.btn.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.btn.bad{background:var(--bad);color:#fff;border-color:var(--bad)}
+.btn.small{min-height:36px;padding:6px 12px;font-size:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;background:var(--brand-tint);color:var(--brand-2)}
+.pill.ok{background:var(--ok-tint);color:var(--ok)} .pill.bad{background:var(--bad-tint);color:var(--bad)} .pill.warn{background:var(--warn-tint);color:var(--warn)}
+.bar{height:8px;background:var(--surface-2);border-radius:99px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--brand-2);border-radius:99px}
+.stat{font-size:30px;font-weight:700;line-height:1.1}
+select,input[type=text]{font:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);min-height:44px}
+label.chk{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer;margin-bottom:8px}
+label.chk input{margin-top:4px;width:18px;height:18px;flex:none}
+label.chk.right{border-color:var(--ok);background:var(--ok-tint)} label.chk.wrong{border-color:var(--bad);background:var(--bad-tint)}
+.choice{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;cursor:pointer;margin-bottom:8px;min-height:48px}
+.choice:hover:not([disabled]){border-color:var(--brand-2)}
+.choice .k{flex:none;width:26px;height:26px;border-radius:50%;background:var(--surface-2);display:grid;place-items:center;font-size:13px;font-weight:700}
+.choice.sel{border-color:var(--brand-2);background:var(--brand-tint)}
+.choice.right{border-color:var(--ok);background:var(--ok-tint)} .choice.wrong{border-color:var(--bad);background:var(--bad-tint)}
+.expl{border-left:4px solid var(--brand-2);background:var(--brand-tint);padding:10px 14px;border-radius:0 10px 10px 0;margin:12px 0}
+.tip{border-left:4px solid var(--ok);background:var(--ok-tint);padding:10px 14px;border-radius:0 10px 10px 0;margin:12px 0}
+.flash{min-height:200px;display:grid;place-items:center;text-align:center;padding:24px;cursor:pointer;font-size:20px;user-select:none}
+.flash .t{font-weight:700;font-size:24px}
+table.t{width:100%;border-collapse:collapse;font-size:15px}
+table.t th,table.t td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.reader h2{margin-top:26px}
+.reader ul,.reader ol{padding-left:22px;margin:0 0 12px}
+.reader li{margin-bottom:5px}
+dl.kv{margin:0 0 12px;display:grid;grid-template-columns:minmax(120px,1fr) 3fr;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+dl.kv dt,dl.kv dd{margin:0;padding:9px 12px;border-bottom:1px solid var(--line)}
+dl.kv dt{font-weight:700;background:var(--surface-2)}
+@media(max-width:560px){dl.kv{grid-template-columns:1fr}dl.kv dt{border-bottom:0;padding-bottom:2px}}
+footer{max-width:1000px;margin:0 auto;padding:0 16px 40px;color:var(--ink-3);font-size:13px}
+.timer{font-variant-numeric:tabular-nums;font-weight:700}
+:focus-visible{outline:3px solid var(--brand-2);outline-offset:2px}
+@media print{header.top,footer,.noprint{display:none}}
+</style>
+<style>
+textarea{color:var(--ink)}
+.chk span b{display:block}
+@media print{nav,.noprint{display:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <div class="brand"><b>AML Analyst Track</b><span>Practice on invented cases. Part of the AML Prep Lab.</span></div>
+  <nav id="nav" aria-label="Main"></nav>
+</div></header>
+<main id="app" tabindex="-1"></main>
+<footer>
+  Unofficial study aid. Not affiliated with, endorsed by or sponsored by ACAMS. All cases, people, companies and numbers are invented. Rules, thresholds and prices change: confirm with official sources. Progress is saved in this browser only.
+</footer>
+<script src="analyst-scenarios.js"></script>
+<script src="analyst-content.js"></script>
+<script src="analyst.js"></script>
+</body>
+</html>

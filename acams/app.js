@@ -61,6 +61,7 @@ var ROUTES=[['home','Home'],['guide','Guide'],['practice','Practice'],['cards','
 function drawNav(cur){
   var nav=document.getElementById('nav');nav.textContent='';
   ROUTES.forEach(function(r){nav.appendChild(h('a',{href:'#/'+r[0],text:r[1],'aria-current':cur===r[0]?'page':null}));});
+  nav.appendChild(h('a',{href:'analyst.html',text:'Analyst track'}));
 }
 
 // ---------- views ----------
@@ -82,6 +83,7 @@ function viewHome(){
       linkCard('#/cards','3. Flashcards',due+' cards due now. Spaced repetition moves cards you know further apart.'),
       linkCard('#/scenarios','4. Red-flag scenarios','Spot what is suspicious in realistic cases, the way an analyst reads an alert.'),
       linkCard('#/plan','5. Follow the plan','A week-by-week schedule that fits around Security+ and a full-time MBA.'),
+      linkCard('analyst.html','Analyst track (new)','25 invented cases, SAR narrative workshop, interview bank, CAMS domain map, study plan and a portfolio export.'),
       linkCard('#/savings','6. Save money','Verified ways to lower the cost of ACAMS exams and where the free material lives.')
     ),
     h('h2',{text:'About this site'}),

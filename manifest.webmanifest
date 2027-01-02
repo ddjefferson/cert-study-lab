@@ -1,7 +1,7 @@
 {
   "name": "Cert Study Lab",
   "short_name": "Cert Lab",
-  "description": "Practice platform for CompTIA Security+ SY0-701, Network+ N10-009 and A+ 220-1201/220-1202: pretest, PBQ lab, lessons, four learning modes, terminal simulator, flashcards and a study plan.",
+  "description": "Practice platform for CompTIA Security+ SY0-701, Network+ N10-009, A+ and ServiceNow CSA 220-1201/220-1202: pretest, PBQ lab, lessons, four learning modes, terminal simulator, flashcards and a study plan.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
